@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Williams Benichou — Management de Transition & Direction de Projets IT</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#0B192C',
+                            900: '#030712',
+                            700: '#1E293B',
+                            600: '#334155'
+                        },
+                        gold: {
+                            400: '#FBBF24',
+                            500: '#F59E0B',
+                            600: '#D97706'
+                        },
+                        azure: {
+                            500: '#2563EB',
+                            600: '#1D4ED8',
+                            50: '#EFF6FF'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+        .dark-glass-card {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .glow-gold {
+            box-shadow: 0 0 25px -5px rgba(245, 158, 11, 0.3);
+        }
+        .tab-btn.active {
+            color: #2563EB;
+            border-bottom: 3px solid #2563EB;
+            font-weight: 700;
+        }
+        .page-section {
+            display: none;
+        }
+        .page-section.active {
+            display: block;
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 font-sans antialiased selection:bg-gold-500 selection:text-slate-900 min-h-screen flex flex-col">
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="sticky top-0 z-50 bg-slate-900/90 backdrop-blur-md border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand / Logo -->
+                <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('accueil')">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-gold-500 flex items-center justify-center font-display text-white font-bold text-xl shadow-lg shadow-blue-500/20">
+                        WB
+                    </div>
+                    <div>
+                        <span class="text-xl font-bold font-display tracking-tight text-white block">Williams Benichou</span>
+                        <span class="text-xs text-gold-400 font-medium uppercase tracking-wider block">Manager de Transition IT</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Nav Tabs -->
+                <nav class="hidden md:flex items-center space-x-1 border-b border-slate-800/50">
+                    <button onclick="switchTab('accueil')" id="nav-accueil" class="tab-btn active px-4 py-3 text-sm font-medium text-slate-300 hover:text-white transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-house text-xs"></i> Accueil
+                    </button>
+                    <button onclick="switchTab('cas-etude')" id="nav-cas-etude" class="tab-btn px-4 py-3 text-sm font-medium text-slate-300 hover:text-white transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-briefcase text-xs"></i> Cas d'Étude (STAR)
+                    </button>
+                    <button onclick="switchTab('offre')" id="nav-offre" class="tab-btn px-4 py-3 text-sm font-medium text-slate-300 hover:text-white transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-route text-xs"></i> Offres & 30 Jours
+                    </button>
+                    <button onclick="switchTab('contact')" id="nav-contact" class="tab-btn px-4 py-3 text-sm font-medium text-slate-300 hover:text-white transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-envelope text-xs"></i> Contact & Profil
+                    </button>
+                </nav>
+
+                <!-- Status Badge & CTA -->
+                <div class="hidden lg:flex items-center gap-4">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-semibold">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        Disponible
+                    </div>
+                    <button onclick="switchTab('contact')" class="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white text-xs font-bold px-4 py-2.5 rounded-lg shadow-lg shadow-blue-600/30 transition-all transform hover:-translate-y-0.5">
+                        Me contacter
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-slate-300 hover:text-white p-2">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-900 border-b border-slate-800 px-4 pt-2 pb-4 space-y-2">
+            <button onclick="switchTab('accueil'); toggleMobileMenu()" class="w-full text-left px-3 py-2 text-sm text-slate-200 hover:bg-slate-800 rounded-md">Accueil</button>
+            <button onclick="switchTab('cas-etude'); toggleMobileMenu()" class="w-full text-left px-3 py-2 text-sm text-slate-200 hover:bg-slate-800 rounded-md">Cas d'Étude (STAR)</button>
+            <button onclick="switchTab('offre'); toggleMobileMenu()" class="w-full text-left px-3 py-2 text-sm text-slate-200 hover:bg-slate-800 rounded-md">Offres & 30 Jours</button>
+            <button onclick="switchTab('contact'); toggleMobileMenu()" class="w-full text-left px-3 py-2 text-sm text-slate-200 hover:bg-slate-800 rounded-md">Contact & Profil</button>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="flex-grow">
+
+        <!-- ========================================== -->
+        <!-- PAGE 1 : ACCUEIL                           -->
+        <!-- ========================================== -->
+        <section id="page-accueil" class="page-section active">
+            <!-- Hero Section -->
+            <div class="relative overflow-hidden bg-gradient-to-b from-slate-900 via-slate-900 to-slate-950 pt-12 pb-20 border-b border-slate-800">
+                <div class="absolute inset-0 bg-[linear-gradient(to_right,#1e293b_1px,transparent_1px),linear-gradient(to_bottom,#1e293b_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] opacity-25"></div>
+                
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                    <div class="grid lg:grid-cols-12 gap-12 items-center">
+                        <!-- Hero Text -->
+                        <div class="lg:col-span-7 space-y-6">
+                            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold-500/10 border border-gold-500/30 text-gold-400 text-xs font-semibold tracking-wide uppercase">
+                                <i class="fa-solid fa-shield-halved"></i> Strategic IT Transition & Project Governance
+                            </div>
+                            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold font-display text-white tracking-tight leading-tight">
+                                Securiser le Delivery & Align la DSI sur vos <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-indigo-300 to-gold-400">Enjeux Business</span>
+                            </h1>
+                            <p class="text-lg text-slate-300 leading-relaxed font-light">
+                                <strong class="text-white font-medium">Williams Benichou</strong> — 30 ans d'expérience au service de la transformation numérique, du redressement de projets complexes et de la gouvernance applicative pour les grands comptes et institutions publiques.
+                            </p>
+                            
+                            <div class="pt-4 flex flex-wrap gap-4 items-center">
+                                <button onclick="switchTab('cas-etude')" class="bg-blue-600 hover:bg-blue-500 text-white font-bold px-6 py-3.5 rounded-xl shadow-xl shadow-blue-600/30 transition-all flex items-center gap-3 text-sm">
+                                    <span>Explorer les Cas d'Étude</span>
+                                    <i class="fa-solid fa-arrow-right text-xs"></i>
+                                </button>
+                                <button onclick="switchTab('offre')" class="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold px-6 py-3.5 rounded-xl transition-all text-sm">
+                                    Feuille de Route 30 Jours
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Key Stats Cards -->
+                        <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+                            <div class="dark-glass-card p-6 rounded-2xl border border-slate-700/60 hover:border-gold-500/50 transition-all group">
+                                <div class="text-gold-400 font-display text-4xl font-extrabold mb-1 group-hover:scale-105 transition-transform">30 Ans</div>
+                                <div class="text-xs font-bold text-slate-200 uppercase tracking-wider mb-1">Expertise IT</div>
+                                <div class="text-xs text-slate-400">Direction de projets & transition à l'international</div>
+                            </div>
+                            <div class="dark-glass-card p-6 rounded-2xl border border-slate-700/60 hover:border-blue-500/50 transition-all group">
+                                <div class="text-blue-400 font-display text-4xl font-extrabold mb-1 group-hover:scale-105 transition-transform">70 Collab.</div>
+                                <div class="text-xs font-bold text-slate-200 uppercase tracking-wider mb-1">Équipes Encadrées</div>
+                                <div class="text-xs text-slate-400">Interne, consultants, ESN & sous-traitance</div>
+                            </div>
+                            <div class="dark-glass-card p-6 rounded-2xl border border-slate-700/60 hover:border-emerald-500/50 transition-all group">
+                                <div class="text-emerald-400 font-display text-4xl font-extrabold mb-1 group-hover:scale-105 transition-transform">5 M€</div>
+                                <div class="text-xs font-bold text-slate-200 uppercase tracking-wider mb-1">Budget Piloté</div>
+                                <div class="text-xs text-slate-400">Portefeuille applicatif & sous-traitance</div>
+                            </div>
+                            <div class="dark-glass-card p-6 rounded-2xl border border-slate-700/60 hover:border-purple-500/50 transition-all group">
+                                <div class="text-purple-400 font-display text-4xl font-extrabold mb-1 group-hover:scale-105 transition-transform">100 %</div>
+                                <div class="text-xs font-bold text-slate-200 uppercase tracking-wider mb-1">Conformité</div>
+                                <div class="text-xs text-slate-400">ISO 27001, ITIL V3, DSP2 & SEPA</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Proposition de Valeur & Posture -->
+            <div class="py-16 bg-slate-950 border-b border-slate-800">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center max-w-3xl mx-auto mb-12">
+                        <h2 class="text-xs font-bold text-gold-400 uppercase tracking-widest mb-2">Posture & Valeur Ajoutée</h2>
+                        <p class="text-3xl font-bold font-display text-white">Une intervention structurée pour garantir la valeur business</p>
+                    </div>
+
+                    <div class="grid md:grid-cols-3 gap-8">
+                        <div class="bg-slate-900 p-8 rounded-2xl border border-slate-800 hover:border-slate-700 transition-all">
+                            <div class="w-12 h-12 rounded-xl bg-blue-500/10 border border-blue-500/30 text-blue-400 flex items-center justify-center text-xl font-bold mb-6">
+                                <i class="fa-solid fa-chess-knight"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-white mb-3">Management de Transition</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed">
+                                Prise en main immédiate d'organisations en crise ou en mutation. Restructuration des équipes, clarification des rôles et contrôle budgétaire rigoureux.
+                            </p>
+                        </div>
+
+                        <div class="bg-slate-900 p-8 rounded-2xl border border-slate-800 hover:border-slate-700 transition-all">
+                            <div class="w-12 h-12 rounded-xl bg-gold-500/10 border border-gold-500/30 text-gold-400 flex items-center justify-center text-xl font-bold mb-6">
+                                <i class="fa-solid fa-bullseye"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-white mb-3">Redressement & Delivery</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed">
+                                Reprise sous contrôle des projets en dérive (Coût / Délais / Qualité). Méthodologie stricte de recette VABF/VSR et mise sous pilotage des partenaires ESN.
+                            </p>
+                        </div>
+
+                        <div class="bg-slate-900 p-8 rounded-2xl border border-slate-800 hover:border-slate-700 transition-all">
+                            <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 flex items-center justify-center text-xl font-bold mb-6">
+                                <i class="fa-solid fa-lock"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-white mb-3">Sécurité & Réglementaire</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed">
+                                Alignement ISO 27001, préparation aux audits étatiques (OCDE) et respect des directives bancaires contraintes (DSP2, SEPA) sans risque opérationnel.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Client Ecosystem / References -->
+            <div class="py-12 bg-slate-900/60 border-b border-slate-800">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <p class="text-center text-xs font-bold text-slate-400 uppercase tracking-widest mb-8">
+                        Environnements d'Intervention & Références Majeures
+                    </p>
+                    <div class="flex flex-wrap justify-center items-center gap-8 md:gap-12 opacity-80">
+                        <span class="text-slate-300 font-bold font-display text-lg tracking-wider px-4 py-2 rounded-lg bg-slate-800/80 border border-slate-700">AMADEUS</span>
+                        <span class="text-slate-300 font-bold font-display text-lg tracking-wider px-4 py-2 rounded-lg bg-slate-800/80 border border-slate-700">THALES</span>
+                        <span class="text-slate-300 font-bold font-display text-lg tracking-wider px-4 py-2 rounded-lg bg-slate-800/80 border border-slate-700">ORANGE</span>
+                        <span class="text-slate-300 font-bold font-display text-lg tracking-wider px-4 py-2 rounded-lg bg-slate-800/80 border border-slate-700">AXA BANQUE</span>
+                        <span class="text-slate-300 font-bold font-display text-lg tracking-wider px-4 py-2 rounded-lg bg-slate-800/80 border border-slate-700">MONACO</span>
+                        <span class="text-slate-300 font-bold font-display text-lg tracking-wider px-4 py-2 rounded-lg bg-slate-800/80 border border-slate-700">LAZARD</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ========================================== -->
+        <!-- PAGE 2 : CAS D'ÉTUDE (STAR)                -->
+        <!-- ========================================== -->
+        <section id="page-cas-etude" class="page-section py-16 bg-slate-900">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Section Header -->
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <span class="text-xs font-bold text-gold-400 uppercase tracking-widest block mb-2">Méthodologie Éprouvée (STAR)</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold font-display text-white">Cas d'Étude & Démonstrateurs de Performance</h2>
+                    <p class="text-slate-400 text-sm mt-3">Analyse détaillée de 3 missions stratégiques à fort enjeu organisationnel et réglementaire.</p>
+                </div>
+
+                <!-- Case Studies Cards Container -->
+                <div class="space-y-16">
+
+                    <!-- CASE STUDY 1: AGPM / TEGO -->
+                    <div class="bg-slate-950 rounded-3xl border border-slate-800 overflow-hidden shadow-2xl">
+                        <div class="bg-gradient-to-r from-blue-900/60 via-slate-900 to-slate-950 p-6 md:p-8 border-b border-slate-800 flex flex-wrap items-center justify-between gap-4">
+                            <div>
+                                <span class="px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 text-xs font-bold border border-blue-500/30">Mutuelle & Assurance</span>
+                                <h3 class="text-2xl font-bold font-display text-white mt-2">AGPM / TEGO — DSI Adjoint / Transition</h3>
+                            </div>
+                            <div class="flex items-center gap-6 text-sm text-slate-300">
+                                <div><strong class="text-white block">Périmètre :</strong> 70 personnes / 5 équipes</div>
+                                <div><strong class="text-white block">Budget :</strong> 5 M€ (Prestataires)</div>
+                            </div>
+                        </div>
+
+                        <div class="p-6 md:p-8 grid lg:grid-cols-12 gap-8">
+                            <!-- STAR Grid -->
+                            <div class="lg:col-span-8 grid sm:grid-cols-2 gap-6">
+                                <div class="bg-slate-900/80 p-5 rounded-2xl border border-slate-800">
+                                    <div class="flex items-center gap-2 text-gold-400 font-bold text-xs uppercase mb-2">
+                                        <i class="fa-solid fa-circle-exclamation"></i> Situation
+                                    </div>
+                                    <p class="text-slate-300 text-xs leading-relaxed">
+                                        Besoin de modernisation du SI et réduction de la dette technique applicative. Forts coûts d'externalisation et manque d'alignement inter-équipes.
+                                    </p>
+                                </div>
+                                <div class="bg-slate-900/80 p-5 rounded-2xl border border-slate-800">
+                                    <div class="flex items-center gap-2 text-blue-400 font-bold text-xs uppercase mb-2">
+                                        <i class="fa-solid fa-list-check"></i> Tâche
+                                    </div>
+                                    <p class="text-slate-300 text-xs leading-relaxed">
+                                        Épauler le DSI pour restructurer la gouvernance, aligner 70 collaborateurs internes/externes et maîtriser l'enveloppe budgétaire de 5 M€.
+                                    </p>
+                                </div>
+                                <div class="bg-slate-900/80 p-5 rounded-2xl border border-slate-800">
+                                    <div class="flex items-center gap-2 text-indigo-400 font-bold text-xs uppercase mb-2">
+                                        <i class="fa-solid fa-gears"></i> Action
+                                    </div>
+                                    <p class="text-slate-300 text-xs leading-relaxed">
+                                        Renégociation des contrats ESN, création d'une cellule Web Services / Micro-services, alignement RSSI et conduite du changement Agile.
+                                    </p>
+                                </div>
+                                <div class="bg-slate-900/80 p-5 rounded-2xl border border-slate-800">
+                                    <div class="flex items-center gap-2 text-emerald-400 font-bold text-xs uppercase mb-2">
+                                        <i class="fa-solid fa-trophy"></i> Résultat
+                                    </div>
+                                    <p class="text-slate-300 text-xs leading-relaxed">
+                                        Atterrissage budgétaire 100% conforme à 5 M€, résorption prioritaire de la dette technique et adoption pérenne des pratiques Agiles.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Artifact Mockup -->
+                            <div class="lg:col-span-4 bg-slate-900 p-6 rounded-2xl border border-slate-800 flex flex-col justify-between">
+                                <div>
+                                    <span class="text-xs font-bold text-slate-400 uppercase tracking-wider block mb-3">Support & Cockpit associées</span>
+                                    <div class="space-y-3">
+                                        <div class="flex items-center gap-3 p-3 rounded-lg bg-slate-800/80 border border-slate-700">
+                                            <i class="fa-solid fa-sitemap text-blue-400"></i>
+                                            <span class="text-xs text-slate-200 font-medium">Schéma de Gouvernance Cible DSI</span>
+                                        </div>
+                                        <div class="flex items-center gap-3 p-3 rounded-lg bg-slate-800/80 border border-slate-700">
+                                            <i class="fa-solid fa-chart-line text-emerald-400"></i>
+                                            <span class="text-xs text-slate-200 font-medium">Cockpit Suivi Budgétaire & Capacitaire</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mt-6 pt-4 border-t border-slate-800 text-center">
+                                    <span class="text-xs text-gold-400 font-semibold"><i class="fa-solid fa-check-double"></i> Certification & Impact Confirmés</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CASE STUDY 2: MONACO -->
+                    <div class="bg-slate-950 rounded-3xl border border-slate-800 overflow-hidden shadow-2xl">
+                        <div class="bg-gradient-to-r from-emerald-900/60 via-slate-900 to-slate-950 p-6 md:p-8 border-b border-slate-800 flex flex-wrap items-center justify-between gap-4">
+                            <div>
+                                <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold border border-emerald-500/30">Secteur Public / État</span>
+                                <h3 class="text-2xl font-bold font-display text-white mt-2">Gouvernement Princier de Monaco — Transition Manager</h3>
+                            </div>
+                            <div class="flex items-center gap-6 text-sm text-slate-300">
+                                <div><strong class="text-white block">Périmètre :</strong> 6 équipes / 40 agents formés</div>
+                                <div><strong class="text-white block">Cadre :</strong> ITIL V3 & ISO 27001 / OCDE</div>
+                            </div>
+                        </div>
+
+                        <div class="p-6 md:p-8 grid lg:grid-cols-12 gap-8">
+                            <div class="lg:col-span-8 grid sm:grid-cols-2 gap-6">
+                                <div class="bg-slate-900/80 p-5 rounded-2xl border border-slate-800">
+                                    <div class="flex items-center gap-2 text-gold-400 font-bold text-xs uppercase mb-2">
+                                        <i class="fa-solid fa-circle-exclamation"></i> Situation
+                                    </div>
+                                    <p class="text-slate-300 text-xs leading-relaxed">
+                                        Refonte globale du SI de l'Administration. Exigence de transition sans interruption de service et conformité aux standards sécuritaires.
+                                    </p>
+                                </div>
+                                <div class="bg-slate-900/80 p-5 rounded-2xl border border-slate-800">
+                                    <div class="flex items-center gap-2 text-blue-400 font-bold text-xs uppercase mb-2">
+                                        <i class="fa-solid fa-list-check"></i> Tâche
+                                    </div>
+                                    <p class="text-slate-300 text-xs leading-relaxed">
+                                        Industrialiser l'exploitation (ITIL V3), déployer le Kit de Transition, former 40 agents et préparer le SI à l'audit ISO 27001 / OCDE.
+                                    </p>
+                                </div>
+                                <div class="bg-slate-900/80 p-5 rounded-2xl border border-slate-800">
+                                    <div class="flex items-center gap-2 text-indigo-400 font-bold text-xs uppercase mb-2">
+                                        <i class="fa-solid fa-gears"></i> Action
+                                    </div>
+                                    <p class="text-slate-300 text-xs leading-relaxed">
+                                        Élaboration du PAQ, DAT, DEX, référentiel de recette VABF/VSR et animation du plan d'accompagnement au changement.
+                                    </p>
+                                </div>
+                                <div class="bg-slate-900/80 p-5 rounded-2xl border border-slate-800">
+                                    <div class="flex items-center gap-2 text-emerald-400 font-bold text-xs uppercase mb-2">
+                                        <i class="fa-solid fa-trophy"></i> Résultat
+                                    </div>
+                                    <p class="text-slate-300 text-xs leading-relaxed">
+                                        Homologation réussie de l'audit OCDE / ISO 27001, zéro rupture de service et autonomie complète des équipes exploitantes.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="lg:col-span-4 bg-slate-900 p-6 rounded-2xl border border-slate-800 flex flex-col justify-between">
+                                <div>
+                                    <span class="text-xs font-bold text-slate-400 uppercase tracking-wider block mb-3">Kit de Transition Proposé</span>
+                                    <div class="space-y-2 text-xs text-slate-300">
+                                        <div class="p-2.5 bg-slate-800/80 rounded border border-slate-700 font-mono">PAQ — Plan Assurance Qualité</div>
+                                        <div class="p-2.5 bg-slate-800/80 rounded border border-slate-700 font-mono">DAT — Dossier Architecture Tech</div>
+                                        <div class="p-2.5 bg-slate-800/80 rounded border border-slate-700 font-mono">DEX — Dossier d'Exploitation</div>
+                                        <div class="p-2.5 bg-slate-800/80 rounded border border-slate-700 font-mono">Workflow VABF ➔ VSR</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CASE STUDY 3: AXA BANQUE -->
+                    <div class="bg-slate-950 rounded-3xl border border-slate-800 overflow-hidden shadow-2xl">
+                        <div class="bg-gradient-to-r from-purple-900/60 via-slate-900 to-slate-950 p-6 md:p-8 border-b border-slate-800 flex flex-wrap items-center justify-between gap-4">
+                            <div>
+                                <span class="px-3 py-1 rounded-full bg-purple-500/20 text-purple-300 text-xs font-bold border border-purple-500/30">Banque & Finance</span>
+                                <h3 class="text-2xl font-bold font-display text-white mt-2">AXA Banque — Directeur de Projets Réglementaires</h3>
+                            </div>
+                            <div class="flex items-center gap-6 text-sm text-slate-300">
+                                <div><strong class="text-white block">Périmètre :</strong> Portefeuille 10 projets / 6 équipes</div>
+                                <div><strong class="text-white block">Contraintes :</strong> DSP2 & Migration SEPA Natixis</div>
+                            </div>
+                        </div>
+
+                        <div class="p-6 md:p-8 grid lg:grid-cols-12 gap-8">
+                            <div class="lg:col-span-8 grid sm:grid-cols-2 gap-6">
+                                <div class="bg-slate-900/80 p-5 rounded-2xl border border-slate-800">
+                                    <div class="flex items-center gap-2 text-gold-400 font-bold text-xs uppercase mb-2">
+                                        <i class="fa-solid fa-circle-exclamation"></i> Situation
+                                    </div>
+                                    <p class="text-slate-300 text-xs leading-relaxed">
+                                        Obligations légales strictes européennes (DSP2) et migration critique des flux SEPA vers Natixis à date fixe.
+                                    </p>
+                                </div>
+                                <div class="bg-slate-900/80 p-5 rounded-2xl border border-slate-800">
+                                    <div class="flex items-center gap-2 text-blue-400 font-bold text-xs uppercase mb-2">
+                                        <i class="fa-solid fa-list-check"></i> Tâche
+                                    </div>
+                                    <p class="text-slate-300 text-xs leading-relaxed">
+                                        Piloter le portefeuille de 10 projets simultanés, choisir et superviser les intégrateurs, et livrer sans retard.
+                                    </p>
+                                </div>
+                                <div class="bg-slate-900/80 p-5 rounded-2xl border border-slate-800">
+                                    <div class="flex items-center gap-2 text-indigo-400 font-bold text-xs uppercase mb-2">
+                                        <i class="fa-solid fa-gears"></i> Action
+                                    </div>
+                                    <p class="text-slate-300 text-xs leading-relaxed">
+                                        Pilotage RFP/AOO, traduction des textes légaux en User Stories, mise sous contrôle Jira/Project, et campagnes de qualification.
+                                    </p>
+                                </div>
+                                <div class="bg-slate-900/80 p-5 rounded-2xl border border-slate-800">
+                                    <div class="flex items-center gap-2 text-emerald-400 font-bold text-xs uppercase mb-2">
+                                        <i class="fa-solid fa-trophy"></i> Résultat
+                                    </div>
+                                    <p class="text-slate-300 text-xs leading-relaxed">
+                                        Livraison à 100% dans les délais impartis, zéro sanction réglementaire et bascule SEPA en production transparente.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="lg:col-span-4 bg-slate-900 p-6 rounded-2xl border border-slate-800 flex flex-col justify-between">
+                                <div>
+                                    <span class="text-xs font-bold text-slate-400 uppercase tracking-wider block mb-3">Indicateurs de Pilotage</span>
+                                    <div class="space-y-3">
+                                        <div class="p-3 bg-slate-800/80 rounded-lg border border-slate-700">
+                                            <div class="text-xs text-slate-400">Respect des dates légales</div>
+                                            <div class="text-lg font-bold text-emerald-400">100 % On-Time</div>
+                                        </div>
+                                        <div class="p-3 bg-slate-800/80 rounded-lg border border-slate-700">
+                                            <div class="text-xs text-slate-400">Projets synchronisés</div>
+                                            <div class="text-lg font-bold text-purple-400">10 Projets en parallèle</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ========================================== -->
+        <!-- PAGE 3 : OFFRES & FEUILLE DE ROUTE        -->
+        <!-- ========================================== -->
+        <section id="page-offre" class="page-section py-16 bg-slate-950">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Section Header -->
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <span class="text-xs font-bold text-gold-400 uppercase tracking-widest block mb-2">Modalités d'Intervention</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold font-display text-white">Offre de Service & Plan à 30 Jours</h2>
+                    <p class="text-slate-400 text-sm mt-3">Une démarche structurée pour assurer une valeur ajoutée visible dès le premier mois.</p>
+                </div>
+
+                <!-- Offers Grid -->
+                <div class="grid lg:grid-cols-3 gap-8 mb-20">
+                    <div class="bg-slate-900 p-8 rounded-3xl border border-slate-800 hover:border-blue-500/50 transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-blue-500/10 border border-blue-500/30 text-blue-400 flex items-center justify-center text-xl font-bold mb-6">
+                                <i class="fa-solid fa-user-shield"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-3">Management de Transition DSI</h3>
+                            <p class="text-slate-400 text-xs leading-relaxed mb-6">
+                                Remplacement au pied levé, crise de gouvernance, restructuration d'équipes ou réalignement budgétaire urgent.
+                            </p>
+                            <ul class="space-y-3 text-xs text-slate-300">
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> Audit flash & restructuration</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> Pilotage de la sous-traitance</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> Optimisation des coûts (MCO/Projets)</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-900 p-8 rounded-3xl border border-slate-800 hover:border-gold-500/50 transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-gold-500/10 border border-gold-500/30 text-gold-400 flex items-center justify-center text-xl font-bold mb-6">
+                                <i class="fa-solid fa-diagram-project"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-3">Direction de Programmes</h3>
+                            <p class="text-slate-400 text-xs leading-relaxed mb-6">
+                                Pilotage de grands projets applicatifs : ERP (Dynamics 365), GMAO (CARL Source), Core Banking & Digital.
+                            </p>
+                            <ul class="space-y-3 text-xs text-slate-300">
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> Alignement Métier & IT</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> Stratégie de recette (VABF/VSR)</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> Pilotage des intégrateurs / éditeurs</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-900 p-8 rounded-3xl border border-slate-800 hover:border-purple-500/50 transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-purple-500/10 border border-purple-500/30 text-purple-400 flex items-center justify-center text-xl font-bold mb-6">
+                                <i class="fa-solid fa-scale-balanced"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-3">Redressement & Conformité</h3>
+                            <p class="text-slate-400 text-xs leading-relaxed mb-6">
+                                Projets en dérive, mise aux normes sécuritaires (ISO 27001) ou contraintes légales strictes (DSP2, SEPA).
+                            </p>
+                            <ul class="space-y-3 text-xs text-slate-300">
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> Diagnostic des risques & dettes</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> Homologation aux audits de sécurité</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> Garant de la livraison juridique</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 30 Days Roadmap -->
+                <div class="bg-slate-900 rounded-3xl p-8 md:p-12 border border-slate-800">
+                    <div class="text-center max-w-2xl mx-auto mb-12">
+                        <span class="text-xs font-bold text-blue-400 uppercase tracking-widest block mb-2">Feuille de Route Type</span>
+                        <h3 class="text-2xl font-bold font-display text-white">Plan d'Action : Les 30 Premiers Jours</h3>
+                    </div>
+
+                    <div class="grid md:grid-cols-3 gap-8 relative">
+                        <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800 relative z-10">
+                            <div class="text-xs font-bold text-gold-400 uppercase tracking-wider mb-2">Phase 1 — J1 à J10</div>
+                            <h4 class="text-lg font-bold text-white mb-3">Diagnostic Flash & Alignement</h4>
+                            <ul class="space-y-2 text-xs text-slate-300">
+                                <li>• Prise de contact sponsors, métiers, DSI.</li>
+                                <li>• Cartographie rapide des risques & blocages.</li>
+                                <li>• Audit budgétaire & santé des projets.</li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800 relative z-10">
+                            <div class="text-xs font-bold text-blue-400 uppercase tracking-wider mb-2">Phase 2 — J11 à J20</div>
+                            <h4 class="text-lg font-bold text-white mb-3">Cadrage & Gouvernance</h4>
+                            <ul class="space-y-2 text-xs text-slate-300">
+                                <li>• Reconfiguration des Comités (COPIL / COTECH).</li>
+                                <li>• Clarification de la capacité de production.</li>
+                                <li>• Ajustement de la roadmap & des KPI.</li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800 relative z-10">
+                            <div class="text-xs font-bold text-emerald-400 uppercase tracking-wider mb-2">Phase 3 — J21 à J30</div>
+                            <h4 class="text-lg font-bold text-white mb-3">Exécution & Conduite du Changement</h4>
+                            <ul class="space-y-2 text-xs text-slate-300">
+                                <li>• Sécurisation des jalons de delivery.</li>
+                                <li>• Lancement des chantiers de redressement.</li>
+                                <li>• Communication & ancrage des pratiques.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ========================================== -->
+        <!-- PAGE 4 : CONTACT & PROFIL                 -->
+        <!-- ========================================== -->
+        <section id="page-contact" class="page-section py-16 bg-slate-900">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-12 gap-12 items-start">
+                    
+                    <!-- Profile Info & Availability -->
+                    <div class="lg:col-span-6 space-y-8">
+                        <div>
+                            <span class="text-xs font-bold text-gold-400 uppercase tracking-widest block mb-2">Disponibilité Immédiate</span>
+                            <h2 class="text-3xl sm:text-4xl font-extrabold font-display text-white">Profil & Coordonnées Directes</h2>
+                            <p class="text-slate-400 text-sm mt-3 leading-relaxed">
+                                Basé dans les Alpes-Maritimes, avec une intervention privilégiée sur Nice, Sophia-Antipolis, Monaco, la Région PACA ainsi qu'en mode Hybride / Déplacements.
+                            </p>
+                        </div>
+
+                        <!-- Availability Card -->
+                        <div class="bg-slate-950 p-6 rounded-2xl border border-emerald-500/30 flex items-center gap-4">
+                            <div class="w-3 h-3 rounded-full bg-emerald-400 animate-ping"></div>
+                            <div>
+                                <div class="text-sm font-bold text-white">Statut Opérationnel : Disponible</div>
+                                <div class="text-xs text-slate-400">Missions de Management de Transition & Direction de Projets</div>
+                            </div>
+                        </div>
+
+                        <!-- Contact Details -->
+                        <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800 space-y-4">
+                            <div class="flex items-center gap-4">
+                                <div class="w-10 h-10 rounded-lg bg-blue-500/10 text-blue-400 flex items-center justify-center">
+                                    <i class="fa-solid fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <span class="text-xs text-slate-400 block">Email Professionnel</span>
+                                    <a href="mailto:williams.benichou@gmail.com" class="text-sm font-bold text-white hover:text-blue-400 transition-colors">williams.benichou@gmail.com</a>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-4">
+                                <div class="w-10 h-10 rounded-lg bg-gold-500/10 text-gold-400 flex items-center justify-center">
+                                    <i class="fa-brands fa-linkedin"></i>
+                                </div>
+                                <div>
+                                    <span class="text-xs text-slate-400 block">Profil LinkedIn</span>
+                                    <a href="https://www.linkedin.com/in/williamsbenichou/" target="_blank" class="text-sm font-bold text-white hover:text-gold-400 transition-colors">linkedin.com/in/williamsbenichou/</a>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-4">
+                                <div class="w-10 h-10 rounded-lg bg-purple-500/10 text-purple-400 flex items-center justify-center">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                </div>
+                                <div>
+                                    <span class="text-xs text-slate-400 block">Localisation</span>
+                                    <span class="text-sm font-bold text-white">Nice / Touët-sur-Var, PACA, France (Régional & Hybride)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Certifications & Formations -->
+                        <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800">
+                            <h3 class="text-sm font-bold text-white uppercase tracking-wider mb-4">Certifications & Formations Métier</h3>
+                            <div class="grid grid-cols-2 gap-3 text-xs">
+                                <div class="p-3 bg-slate-900 rounded-lg border border-slate-800"><strong class="text-gold-400 block">Product Owner</strong> Certifiant (2023)</div>
+                                <div class="p-3 bg-slate-900 rounded-lg border border-slate-800"><strong class="text-blue-400 block">Agile Scrum</strong> Praticien (2020)</div>
+                                <div class="p-3 bg-slate-900 rounded-lg border border-slate-800"><strong class="text-emerald-400 block">ITIL V3</strong> Cadre In-situ (2016)</div>
+                                <div class="p-3 bg-slate-900 rounded-lg border border-slate-800"><strong class="text-purple-400 block">ISO 9001</strong> Auditeur Qualité (1998)</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Form Mockup -->
+                    <div class="lg:col-span-6 bg-slate-950 p-8 rounded-3xl border border-slate-800 shadow-2xl">
+                        <h3 class="text-xl font-bold font-display text-white mb-2">Initier une Prise de Contact</h3>
+                        <p class="text-slate-400 text-xs mb-6">Laissez votre message pour discuter d'un besoin de transition ou d'une opportunité.</p>
+
+                        <form onsubmit="handleFormSubmit(event)" class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-300 mb-1">Votre Nom / Entreprise</label>
+                                <input type="text" required placeholder="Ex: Cabinet RH / Direction DSI" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-blue-500 transition-colors">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-300 mb-1">Votre Email</label>
+                                <input type="email" required placeholder="ex: contact@entreprise.com" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-blue-500 transition-colors">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-300 mb-1">Nature de la demande</label>
+                                <select class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-blue-500 transition-colors">
+                                    <option>Management de Transition DSI</option>
+                                    <option>Direction de Programme / Projet Complex</option>
+                                    <option>Redressement & Audit de Conformité</option>
+                                    <option>Autre opportunité</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-300 mb-1">Message ou contexte</label>
+                                <textarea rows="4" placeholder="Décrivez brièvement le contexte de votre mission..." class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-blue-500 transition-colors"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold py-3.5 rounded-xl transition-all shadow-lg shadow-blue-600/30 text-sm">
+                                Envoyer le message
+                            </button>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-950 border-t border-slate-800/80 py-8 text-xs text-slate-400">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>
+                © 2026 <strong>Williams Benichou</strong> — Management de Transition & Direction de Projets IT.
+            </div>
+            <div class="flex items-center gap-6">
+                <button onclick="switchTab('accueil')" class="hover:text-white transition-colors">Accueil</button>
+                <button onclick="switchTab('cas-etude')" class="hover:text-white transition-colors">Cas d'Étude</button>
+                <button onclick="switchTab('offre')" class="hover:text-white transition-colors">Offre</button>
+                <button onclick="switchTab('contact')" class="hover:text-white transition-colors">Contact</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE JAVASCRIPT -->
+    <script>
+        function switchTab(tabId) {
+            // Hide all page sections
+            const sections = document.querySelectorAll('.page-section');
+            sections.forEach(sec => sec.classList.remove('active'));
+
+            // Deactivate all nav buttons
+            const navButtons = document.querySelectorAll('.tab-btn');
+            navButtons.forEach(btn => btn.classList.remove('active'));
+
+            // Show selected section
+            const targetSection = document.getElementById('page-' + tabId);
+            if (targetSection) {
+                targetSection.classList.add('active');
+            }
+
+            // Activate corresponding button
+            const targetBtn = document.getElementById('nav-' + tabId);
+            if (targetBtn) {
+                targetBtn.classList.add('active');
+            }
+
+            // Scroll to top smooth
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        document.getElementById('mobile-menu-btn').addEventListener('click', toggleMobileMenu);
+
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            alert('Merci pour votre message ! Ce formulaire est une simulation interactive pour la maquette.');
+        }
+    </script>
+</body>
+</html>
